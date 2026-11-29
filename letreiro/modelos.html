@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@400;500&display=block" rel="stylesheet">
+<style>*{margin:0;padding:0}html,body{background:transparent}svg{display:block}
+.c{font-family:"Cormorant Garamond",serif;font-weight:600}.i{font-style:italic}
+.m{font-family:Montserrat,sans-serif;font-weight:500}</style></head><body><div id="w"></div>
+<script>
+const q=new URLSearchParams(location.search), n=q.get('n'), preto=q.get('cor')==='preto';
+const F=preto?'#111':'url(#o)';
+const defs=`<defs><linearGradient id="o" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#F6E3A1"/><stop offset=".28" stop-color="#D4AF37"/><stop offset=".5" stop-color="#FFF1C1"/><stop offset=".72" stop-color="#B8892B"/><stop offset="1" stop-color="#E9C766"/></linearGradient><path id="circ" d="M600,600 m-470,0 a470,470 0 1,1 940,0 a470,470 0 1,1 -940,0"/></defs>`;
+const star=(x,y,s)=>`<path d="M${x} ${y-s} C ${x+s*.12} ${y-s*.12}, ${x+s*.12} ${y-s*.12}, ${x+s} ${y} C ${x+s*.12} ${y+s*.12}, ${x+s*.12} ${y+s*.12}, ${x} ${y+s} C ${x-s*.12} ${y+s*.12}, ${x-s*.12} ${y+s*.12}, ${x-s} ${y} C ${x-s*.12} ${y-s*.12}, ${x-s*.12} ${y-s*.12}, ${x} ${y-s} Z" fill="${F}"/>`;
+const M={
+// 3: selo redondo
+'3':[1200,1200,`<circle cx="600" cy="600" r="560" fill="none" stroke="${F}" stroke-width="10"/><circle cx="600" cy="600" r="395" fill="none" stroke="${F}" stroke-width="5"/>
+<text class="m" font-size="64" letter-spacing="14" fill="${F}"><textPath href="#circ" textLength="2900" lengthAdjust="spacing">BRAND ✦ OUSE BRILHAR ✦ BOA VISTA ✦</textPath></text>
+<text class="c" x="600" y="715" text-anchor="middle" font-size="340" fill="${F}">KA</text>`],
+// 4: clássico reto com estrela
+'4':[1600,760,`<text class="c" x="800" y="430" text-anchor="middle" font-size="430" letter-spacing="10" fill="${F}">KA</text>
+<rect x="430" y="520" width="300" height="5" fill="${F}"/><rect x="870" y="520" width="300" height="5" fill="${F}"/>${star(800,522,32)}
+<text class="m" x="823" y="650" text-anchor="middle" font-size="66" letter-spacing="46" fill="${F}">BRAND</text>`],
+// 5: horizontal numa linha
+'5':[2200,520,`<text class="c" x="140" y="370" font-size="380" fill="${F}">KA</text>${star(800,250,40)}
+<text class="m" x="890" y="300" font-size="150" letter-spacing="58" fill="${F}">BRAND</text>
+<text class="c i" x="900" y="420" font-size="80" letter-spacing="3" fill="${F}">Ouse brilhar.</text>`],
+// 6: KA entrelaçado com brilhos
+'6':[1400,980,`<text class="c i" x="560" y="610" text-anchor="middle" font-size="560" fill="${F}">K</text>
+<text class="c i" x="850" y="690" text-anchor="middle" font-size="560" fill="${F}">A</text>
+${star(1120,250,52)}${star(1210,350,26)}
+<path d="M300 760 C 500 720, 900 720, 1120 760" fill="none" stroke="${F}" stroke-width="7" stroke-linecap="round"/>
+<text class="m" x="723" y="880" text-anchor="middle" font-size="62" letter-spacing="44" fill="${F}">BRAND</text>`]
+};
+const [w,h,body]=M[n];
+document.getElementById('w').innerHTML=`<svg id="s" xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${defs}${body}</svg>`;
+const sv=document.getElementById('s'); const bb=sv.getBBox(); const p=40;
+const W=Math.ceil(bb.width+2*p), Hh=Math.ceil(bb.height+2*p);
+sv.setAttribute('viewBox',`${bb.x-p} ${bb.y-p} ${W} ${Hh}`); sv.setAttribute('width',W); sv.setAttribute('height',Hh);
+document.title=W+'x'+Hh;
+</script></body></html>
