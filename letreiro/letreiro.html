@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Montserrat:wght@400;500&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0}html,body{background:transparent}
+svg{display:block}
+.ka{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600}
+.br{font-family:Montserrat,sans-serif;font-weight:500;letter-spacing:46px}
+.sl{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;letter-spacing:4px}
+</style></head><body>
+<div id="wrap"></div>
+<script>
+const q=new URLSearchParams(location.search);
+const fill=q.get('cor')==='preto'?'#111':'url(#ouro)';
+const stroke=q.get('cor')==='preto'?'#111':'url(#ouro)';
+const comSlogan=q.get('v')==='2';
+const H=comSlogan?900:780;
+document.getElementById('wrap').innerHTML=`
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1600" height="${H}" viewBox="0 0 1600 ${H}">
+<defs>
+ <linearGradient id="ouro" x1="0" y1="0" x2="0.35" y2="1">
+  <stop offset="0" stop-color="#F6E3A1"/><stop offset=".28" stop-color="#D4AF37"/>
+  <stop offset=".5" stop-color="#FFF1C1"/><stop offset=".72" stop-color="#B8892B"/><stop offset="1" stop-color="#E9C766"/>
+ </linearGradient>
+</defs>
+<!-- traço elegante -->
+<path d="M150 420 C 330 330, 520 470, 700 400 S 930 300, 1010 390 C 1080 470, 1230 470, 1450 330"
+  fill="none" stroke="${stroke}" stroke-width="9" stroke-linecap="round"/>
+<path d="M1450 330 c 30 -20, 45 -10, 25 12" fill="none" stroke="${stroke}" stroke-width="7" stroke-linecap="round"/>
+<path d="M150 420 c -26 12, -36 -6, -14 -18" fill="none" stroke="${stroke}" stroke-width="7" stroke-linecap="round"/>
+<text class="ka" x="800" y="520" text-anchor="middle" font-size="460" fill="${fill}">KA</text>
+<text class="br" x="823" y="650" text-anchor="middle" font-size="64" fill="${fill}">BRAND</text>
+${comSlogan?`<text class="sl" x="800" y="790" text-anchor="middle" font-size="72" fill="${fill}">Ouse brilhar.</text>`:''}
+</svg>`;
+</script></body></html>
