@@ -166,3 +166,13 @@ nos closes e, no fim, gancho para o próximo episódio.
 - PyAV incompatível com faster-whisper → `transcrever.py` já decodifica com ffmpeg.
 - Remotion acha o Chromium em `/opt/pw-browsers/...`; fora dele, defina `REMOTION_BROWSER`.
 - Render completo de ~2 min de vídeo leva ~5 min; use `--rascunho` para iterar.
+
+## Montagem rápida de looks (carrossel) e luz profissional
+
+`scripts/exemplo_montagem_look.py` corta trechos de vários vídeos do mesmo look e iguala a
+luz: mede o branco (percentil 99) de cada trecho, aplica `colorlevels` para levar o branco a
+~250, depois uma curva suave, leve aquecimento e nitidez. Vídeos de iPhone em **HDR (HLG,
+yuv420p10le)** saem pretos com esses filtros: converta antes com
+`zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p`.
+Confira com `ffprobe -show_entries stream=pix_fmt,color_transfer`.
+A Ana prefere esses vídeos **sem nenhum texto** e sem áudio (ela põe a música).
