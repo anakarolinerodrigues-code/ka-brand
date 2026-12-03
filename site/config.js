@@ -14,7 +14,7 @@
 window.KA = {
   /* ---------- CONTATOS (TROQUE PELOS OFICIAIS) ---------- */
   // WhatsApp com 55 + DDD + número, só números. Ex.: 5595991234567
-  whatsapp: "5595991723414",
+  whatsapp: "5595991275442",
   email: "kabrandrr@gmail.com",
   instagram: "kabrandrr", // sem o @
   cidade: "Boa Vista/RR",
