@@ -27,6 +27,7 @@ export const Edicao = (p) => {
   const fzF = fz ? Math.round(fz.t * fps) : null;
   const congelado = fz && frame >= fzF;
   const cam = camera(p, t, width, height);
+  const pb = (p.efeitos || []).some((e) => e.tipo === 'pb' && t >= e.t && t < e.t + (e.dur || 1));
   const src = staticFile(p.video);
 
   return (
@@ -35,7 +36,7 @@ export const Edicao = (p) => {
       <AbsoluteFill style={{
         transformOrigin: `${cam.ox * 100}% ${cam.oy * 100}%`,
         transform: `translate(${cam.tx}px, ${cam.ty}px) scale(${cam.scale}) rotate(${cam.rot}deg)`,
-        filter: `blur(${cam.blur}px)${congelado && fz.pb !== false ? ' grayscale(1) contrast(1.15)' : ''}`,
+        filter: `blur(${cam.blur}px)${(congelado && fz.pb !== false) || pb ? ' grayscale(1) contrast(1.15)' : ''}`,
       }}>
         {congelado
           ? <Freeze frame={fzF - 1}><OffthreadVideo src={src} muted/></Freeze>
@@ -48,7 +49,7 @@ export const Edicao = (p) => {
       {!congelado && <Legendas palavras={p.palavras} cfg={p.legenda || {}} marca={p.marca || {}}/>}
       {(p.efeitos || []).map((e, i) => (
         <Sequence key={i} from={Math.round(e.t * fps)} durationInFrames={Math.max(1, Math.round((e.dur || 1) * fps))}>
-          <Efeito e={e} marca={p.marca || {}}/>
+          <Efeito e={e} marca={p.marca || {}} src={src}/>
         </Sequence>
       ))}
       {(p.sons || []).map((s, i) => <Som key={i} s={s} fps={fps}/>)}

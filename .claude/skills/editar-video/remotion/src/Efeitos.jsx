@@ -1,4 +1,4 @@
-import {Nota, Manuscrito, Titulo, Gancho, Frase, Episodio, Lente} from './Vlog';
+import {Nota, Manuscrito, Titulo, Gancho, Frase, Episodio, Lente, Flash, Fade, Mosaico} from './Vlog';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig, spring, interpolate, Easing} from 'remotion';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
@@ -163,7 +163,7 @@ const Imagem = ({e}) => {
   return <Img src={staticFile(e.arquivo)} style={{position: 'absolute', left: (e.x ?? 0.5) * width, top: (e.y ?? 0.5) * height, width: (e.tamanho || 0.4) * width, transform: `translate(-50%,-50%) scale(${s * sai})`}}/>;
 };
 
-export const Efeito = ({e, marca}) => {
+export const Efeito = ({e, marca, src}) => {
   switch (e.tipo) {
     case 'voo': return <Voo e={e}/>;
     case 'emoji': return <Emoji e={e}/>;
@@ -178,6 +178,9 @@ export const Efeito = ({e, marca}) => {
     case 'frase': return <Frase e={e} marca={marca}/>;
     case 'episodio': return <Episodio e={e} marca={marca}/>;
     case 'lente': return <Lente e={e}/>;
+    case 'flash': return <Flash e={e}/>;
+    case 'fade': return <Fade e={e}/>;
+    case 'mosaico': return <Mosaico e={e} src={src}/>;
     default: return null; // zoom, tremor e transicao agem na câmera
   }
 };

@@ -1,5 +1,5 @@
 // Efeitos estilo "vlog de loja": notinha do iPhone digitando, escrita à mão com círculo/setas, título de abertura.
-import {staticFile, useCurrentFrame, useVideoConfig, interpolate, spring, Easing} from 'remotion';
+import {OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig, interpolate, spring, Easing} from 'remotion';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
 export const Fontes = () => (
@@ -198,4 +198,38 @@ export const Lente = ({e}) => {
   const r = e.raio || 46;
   return <div style={{position: 'absolute', inset: 0, opacity: k,
     background: `radial-gradient(circle at 50% 48%, rgba(0,0,0,0) ${r - 8}%, rgba(0,0,0,0.55) ${r - 2}%, rgba(0,0,0,0.97) ${r + 3}%, #000 ${r + 8}%)`}}/>;
+};
+
+// ---------- flash de câmera (clique) ----------
+export const Flash = ({e}) => {
+  const frame = useCurrentFrame(); const {durationInFrames} = useVideoConfig();
+  const k = interpolate(frame, [0, 1, durationInFrames], [0, e.intensidade ?? 0.9, 0], clamp);
+  return <div style={{position: 'absolute', inset: 0, background: '#fff', opacity: k}}/>;
+};
+
+// ---------- escurecer para o preto (final) ----------
+export const Fade = ({e}) => {
+  const frame = useCurrentFrame(); const {durationInFrames} = useVideoConfig();
+  return <div style={{position: 'absolute', inset: 0, background: e.cor || '#000', opacity: interpolate(frame, [0, durationInFrames], [0, 1], clamp)}}/>;
+};
+
+// ---------- mosaico 2x2 com trechos do próprio vídeo ----------
+export const Mosaico = ({e, src}) => {
+  const {fps, width, height} = useVideoConfig();
+  const frame = useCurrentFrame();
+  const tiles = e.trechos || [];
+  const g = e.espaco ?? 6;
+  return (
+    <div style={{position: 'absolute', inset: 0, background: e.fundo || '#fff', display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '1fr 1fr', gap: g, padding: g}}>
+      {tiles.map((t, i) => {
+        const s = spring({frame: frame - i * 2, fps, config: {damping: 14}});
+        return (
+          <div key={i} style={{overflow: 'hidden', position: 'relative', transform: `scale(${0.85 + 0.15 * s})`, opacity: s}}>
+            <OffthreadVideo src={src} startFrom={Math.round(t * fps)} muted
+              style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', filter: e.pb ? 'grayscale(1) contrast(1.1)' : 'none'}}/>
+          </div>
+        );
+      })}
+    </div>
+  );
 };
