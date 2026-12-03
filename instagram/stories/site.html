@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Montserrat:wght@500&display=block" rel="stylesheet">
+<style>*{margin:0;padding:0;box-sizing:border-box}
+.s{position:relative;overflow:hidden;color:#FBF1EE;background:#2a0d14}
+.s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.dk{position:absolute;inset:0;background:rgba(25,8,12,.28)}
+.g{position:absolute;inset:0}
+.k{font-family:Montserrat,sans-serif;font-weight:500;letter-spacing:.4em;padding-left:.4em;color:#F7CAD6}
+.h{font-family:"Cormorant Garamond",serif;font-weight:500;line-height:.95;text-shadow:0 3px 24px rgba(0,0,0,.45)}
+.i{font-style:italic;color:#F7CAD6}
+.box{position:absolute;left:0;right:0;text-align:center}
+.btn{display:inline-block;font-family:Montserrat,sans-serif;font-weight:500;letter-spacing:.24em;border:2px solid #FBF1EE;color:#FBF1EE}
+</style></head><body><div id="v"></div><script>
+const f=new URLSearchParams(location.search).get('f'), story=f==='story';
+const W=1080,H=story?1920:1350;
+document.body.style.cssText=`width:${W}px;height:${H}px`;
+document.getElementById('v').outerHTML=`<div class="s" style="width:${W}px;height:${H}px">
+<img src="trio.jpg"><div class="dk"></div>
+<div class="g" style="background:linear-gradient(0deg,rgba(40,10,18,.82) 0%,rgba(40,10,18,.55) ${story?28:30}%,transparent ${story?50:58}%)"></div>
+<div class="box" style="bottom:${story?330:170}px">
+ <div class="k" style="font-size:${story?28:22}px">KA Brand ✦ Coleção Réveillon</div>
+ <div class="h" style="font-size:${story?140:112}px;margin-top:${story?24:16}px">O site está</div>
+ <div class="h i" style="font-size:${story?170:134}px">no ar!</div>
+</div>
+<div class="box" style="bottom:${story?170:56}px"><div class="btn" style="font-size:${story?30:24}px;padding:${story?'26px 52px':'20px 40px'}">COMPRE PELO LINK DA BIO</div></div>
+</div>`;
+</script></body></html>
