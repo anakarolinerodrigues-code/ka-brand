@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Montserrat:wght@500&display=block" rel="stylesheet">
+<style>*{margin:0;padding:0}html,body{width:1080px;height:1920px;overflow:hidden}
+.s{position:relative;width:1080px;height:1920px;overflow:hidden;color:#FBF1EE}
+.s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.g{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,8,14,.72) 0%,rgba(30,8,14,.35) 18%,transparent 32%)}
+.t{position:absolute;left:0;right:0;top:170px;text-align:center;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.k{font-family:Montserrat,sans-serif;font-weight:500;font-size:26px;letter-spacing:.42em;padding-left:.42em;color:#F7CAD6}
+.h{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:96px;line-height:1;margin-top:20px}
+.i{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:96px;line-height:1}
+.st{color:#E8588F;font-size:36px;margin-top:16px}
+</style></head><body><div id="v"></div><script>
+const n=new URLSearchParams(location.search).get('n');
+const T={
+1:['Bastidores ✦','Os looks do','<span class="i">Réveillon</span>','chegam no feed'],
+2:['Coleção Réveillon','Vem aí','<span class="i">no feed</span>','fica de olho'],
+3:['KA Brand','Soltando os looks','do <span class="i">Réveillon</span>','no feed hoje']}[n];
+document.getElementById('v').outerHTML=`<div class="s"><img src="bastidores.jpg"><div class="g"></div><div class="t"><div class="k">${T[0]}</div><div class="h">${T[1]}<br>${T[2]}</div><div class="k" style="margin-top:26px;color:#FBF1EE;letter-spacing:.3em">${T[3].toUpperCase()}</div><div class="st">✦</div></div></div>`;
+</script></body></html>
