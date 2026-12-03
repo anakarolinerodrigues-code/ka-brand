@@ -6,6 +6,7 @@ export const Fontes = () => (
   <style>{`
     @font-face{font-family:'KA Mao';src:url('${staticFile('fontes/Caveat.ttf')}')}
     @font-face{font-family:'KA UI';src:url('${staticFile('fontes/Inter.ttf')}')}
+    @font-face{font-family:'KA Script';src:url('${staticFile('fontes/GreatVibes.ttf')}')}
     @font-face{font-family:'KA Redonda';src:url('${staticFile('fontes/Fredoka.ttf')}')}
     @font-face{font-family:'KA Serif';src:url('${staticFile('fontes/Cormorant.ttf')}')}
     @font-face{font-family:'KA Serif';font-style:italic;src:url('${staticFile('fontes/Cormorant-Italic.ttf')}')}
@@ -157,11 +158,11 @@ export const Frase = ({e, marca}) => {
     <div style={{position: 'absolute', inset: 0, opacity: Math.min(1, s * 1.4) * saida(frame, durationInFrames)}}>
       <div style={{position: 'absolute', left: cx, top: cy, transform: `translate(-50%,-50%) scale(${0.7 + 0.3 * s})`, textAlign: 'center', whiteSpace: 'nowrap'}}>
         {linhas.map((l, i) => (
-          <div key={i} style={{fontFamily: elegante ? "'KA Serif', serif" : "'KA Redonda', sans-serif", fontWeight: elegante ? 500 : 700,
+          <div key={i} style={{fontFamily: e.fonte === 'script' ? "'KA Script', cursive" : elegante ? "'KA Serif', serif" : "'KA Redonda', sans-serif", fontWeight: elegante ? 500 : 700,
             fontSize: fs, lineHeight: elegante ? 0.95 : 0.92, letterSpacing: elegante ? 0 : -1, color: e.cor || (elegante ? '#FFF6F3' : '#FFC9D6'),
             textShadow: elegante ? '0 2px 14px rgba(0,0,0,0.35)' : '0 0 10px rgba(255,255,255,0.75), 0 0 26px rgba(255,150,180,0.65), 0 3px 10px rgba(0,0,0,0.25)'}}>
             {l.split(/(\*[^*]+\*)/).map((p, j) => p.startsWith('*')
-              ? <span key={j} style={{fontFamily: "'KA Serif', serif", fontStyle: 'italic', fontWeight: 600, color: e.cor_destaque || '#FFB3C7'}}>{p.slice(1, -1)}</span>
+              ? <span key={j} style={{fontFamily: e.fonte === 'script' ? "'KA Script', cursive" : "'KA Serif', serif", fontStyle: e.fonte === 'script' ? 'normal' : 'italic', fontWeight: e.fonte === 'script' ? 400 : 600, color: e.cor_destaque || '#FFB3C7'}}>{p.slice(1, -1)}</span>
               : <span key={j}>{p}</span>)}
           </div>
         ))}
