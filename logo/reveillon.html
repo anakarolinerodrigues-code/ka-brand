@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Montserrat:wght@400;500&display=block" rel="stylesheet">
+<style>*{margin:0}body{background:transparent}
+.l{width:1800px;height:1000px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.k{font-family:Montserrat,sans-serif;font-weight:500;font-size:62px;letter-spacing:.6em;padding-left:.6em}
+.t{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:330px;line-height:1;margin-top:10px}
+.y{font-family:Montserrat,sans-serif;font-weight:400;font-size:62px;letter-spacing:.5em;padding-left:.5em;margin-top:24px}
+.g *{background:linear-gradient(170deg,#F6E3A1,#D4AF37 35%,#FFF1C1 50%,#B8892B 70%,#E9C766);-webkit-background-clip:text;background-clip:text;color:transparent}
+</style></head><body><div id="w"></div><script>
+const C={marsala:'#6E1F31',dourado:'g',rosa:'#D99BAA',branco:'#FFFFFF',preto:'#111'};let h='';
+for(const ano of [1,0]) for(const [n,c] of Object.entries(C)){
+ h+=`<div id="${n}-${ano}" class="l ${c==='g'?'g':''}" style="${c==='g'?'':'color:'+c}"><div class="k">COLEÇÃO</div><div class="t">Réveillon</div>${ano?'<div class="y">✦ 2027 ✦</div>':''}</div>`;}
+document.getElementById('w').outerHTML=h;
+</script></body></html>
