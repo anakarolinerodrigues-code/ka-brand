@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Montserrat:wght@400;500&display=block" rel="stylesheet">
+<style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1350px;overflow:hidden}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;color:#6E1F31}
+.s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.t{position:absolute}
+.k{font-family:Montserrat,sans-serif;font-weight:500;font-size:22px;letter-spacing:.32em;text-transform:uppercase}
+.h{font-family:"Cormorant Garamond",serif;font-weight:500;line-height:.95}
+.i{font-family:"Cormorant Garamond",serif;font-style:italic}
+.st{color:#E8588F}
+.sig{position:absolute;bottom:34px;left:0;right:0;text-align:center;font-family:Montserrat,sans-serif;font-size:18px;letter-spacing:.5em;padding-left:.5em;opacity:.75}
+.sig b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:30px;letter-spacing:.05em;margin-right:12px}
+</style></head><body><div id="v"></div><script>
+const n=new URLSearchParams(location.search).get('n');
+const S={
+1:['50% 40%',`<div class="t" style="right:50px;top:520px;width:330px;text-align:right"><div class="k" style="font-size:17px;letter-spacing:.28em;white-space:nowrap">Coleção Réveillon</div><div class="h" style="font-size:54px;margin-top:22px">Conjunto</div><div class="h i" style="font-size:110px">Capri</div><div class="st" style="font-size:34px;margin-top:10px">✦</div></div>`],
+2:['50% 30%',`<div class="t" style="left:56px;top:150px;width:360px"><div class="h" style="font-size:56px">Top assimétrico</div><div class="h i" style="font-size:56px">com recorte</div><div class="st" style="font-size:26px;margin:16px 0">✦</div><div class="h" style="font-size:56px">Saia longa</div><div class="h i" style="font-size:56px">com paetê</div></div>`],
+3:['50% 40%',''],4:['50% 30%',''],5:['50% 0%','']}[n];
+document.getElementById('v').outerHTML=`<div class="s"><img src="fotos/${n}.jpg" style="object-position:${S[0]}">${S[1]}<div class="sig"><b>KA</b>BRAND</div></div>`;
+</script></body></html>
