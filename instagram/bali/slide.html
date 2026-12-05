@@ -11,9 +11,9 @@
 .sig{position:absolute;bottom:34px;left:0;right:0;text-align:center;font-family:Montserrat,sans-serif;font-size:18px;letter-spacing:.5em;padding-left:.5em;color:#FBF1EE;opacity:.85;text-shadow:0 1px 8px rgba(0,0,0,.35)}
 .sig b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:30px;letter-spacing:.05em;margin-right:12px}
 </style></head><body><div id="v"></div><script>
-const n=+new URLSearchParams(location.search).get('n');
+const q=new URLSearchParams(location.search),n=+q.get('n'),K=q.get('k')||'';
 const S={
-1:['50% 0%',`<div class="t" style="left:0;right:0;top:46px;text-align:center"><div class="k">Coleção Réveillon</div><div class="h" style="font-size:64px;margin-top:14px">Conjunto <span class="i" style="font-size:96px">Bali</span> <span class="st" style="font-size:30px">✦</span></div></div>`],
+1:['50% 0%',`<div class="t" style="left:0;right:0;top:46px;text-align:center">${K?`<div class="k">${K}</div>`:""}<div class="h" style="font-size:64px;margin-top:${K?14:30}px">Conjunto <span class="i" style="font-size:96px">Bali</span> <span class="st" style="font-size:30px">✦</span></div></div>`],
 2:['50% 0%',`<div class="t" style="left:44px;top:110px;width:330px"><div class="h" style="font-size:44px">Top com renda</div><div class="h i" style="font-size:44px;white-space:nowrap">e alças de amarrar</div><div class="st" style="font-size:24px;margin:16px 0">✦</div><div class="h" style="font-size:44px">Calça com cós</div><div class="h i" style="font-size:44px">em renda</div></div>`]}[n]||['50% 25%',''];
 document.getElementById('v').outerHTML=`<div class="s"><img src="fotos/${n}.jpg" style="object-position:${S[0]}">${S[1]}<div class="sig"><b>KA</b>BRAND</div></div>`;
 </script></body></html>
