@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Montserrat:wght@400;500&display=block" rel="stylesheet">
+<style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1350px;overflow:hidden}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;color:#6E1F31}
+.s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.t{position:absolute}
+.k{font-family:Montserrat,sans-serif;font-weight:500;font-size:18px;letter-spacing:.32em;text-transform:uppercase;white-space:nowrap}
+.h{font-family:"Cormorant Garamond",serif;font-weight:500;line-height:.95}
+.i{font-family:"Cormorant Garamond",serif;font-style:italic}
+.st{color:#E8588F}
+.sig{position:absolute;bottom:34px;left:0;right:0;text-align:center;font-family:Montserrat,sans-serif;font-size:18px;letter-spacing:.5em;padding-left:.5em;color:#6E1F31;opacity:.75}
+.sig b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:30px;letter-spacing:.05em;margin-right:12px}
+</style></head><body><div id="v"></div><script>
+const n=+new URLSearchParams(location.search).get('n');
+const S={
+1:['50% 0%',`<div class="t" style="left:0;right:0;top:50px;text-align:center"><div class="k">Verão KA</div><div class="h" style="font-size:64px;margin-top:14px">Conjunto <span class="i" style="font-size:96px">Champagne</span> <span class="st" style="font-size:30px">✦</span></div></div>`],
+2:['50% 50%',`<div class="t" style="left:50px;top:90px;width:440px"><div class="h" style="font-size:48px;white-space:nowrap">Corset tomara que caia</div><div class="h i" style="font-size:48px">com laço</div><div class="st" style="font-size:24px;margin:16px 0">✦</div><div class="h" style="font-size:48px">Saia rodada</div><div class="h i" style="font-size:48px">em renda bordada</div></div>`]}[n]||['50% 20%',''];
+document.getElementById('v').outerHTML=`<div class="s"><img src="fotos/${n}.jpg" style="object-position:${S[0]}">${S[1]}<div class="sig"><b>KA</b>BRAND</div></div>`;
+</script></body></html>
