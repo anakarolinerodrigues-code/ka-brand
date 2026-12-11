@@ -111,8 +111,8 @@ export const Titulo = ({e, marca}) => {
       opacity: saida(frame, durationInFrames, 8)}}>
       {linhas.map((l, i) => {
         const s = spring({frame: frame - i * 4, fps, config: {damping: 15}});
-        return <div key={i} style={{fontFamily: "'KA UI', sans-serif", fontWeight: 700, fontSize: (e.tamanho || 0.062) * width, lineHeight: 1.15,
-          color: e.cor || '#fff', textShadow: '0 3px 14px rgba(0,0,0,0.45)', opacity: s, transform: `translateY(${(1 - s) * 25}px)`}}>{l}</div>;
+        return <div key={i} style={{fontFamily: "'KA UI', sans-serif", fontWeight: e.peso || 700, fontSize: (e.tamanho || 0.062) * width, lineHeight: 1.25,
+          color: e.cor || '#fff', textShadow: e.sombra || '0 3px 14px rgba(0,0,0,0.45)', opacity: s, transform: `translateY(${(1 - s) * 25}px)`}}>{l}</div>;
       })}
     </div>
   );
